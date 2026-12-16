@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ListEFL.list_efl",
+    "ListEFL.list_efl_minimum_two",
+    "ListEFL.list_efl_linear"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "external_kernels": {
+    "con-ron": [
+      "con-ron"
+    ],
+    "con-leche": [
+      "con-leche"
+    ],
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

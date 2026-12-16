@@ -1,0 +1,131 @@
+version: "v0.4"
+project:
+  name: "List Erdős–Faber–Lovász conjecture and its generalizations for bounded codegree"
+  description: >-
+    We prove that for all sufficiently large integers $n$ and all integers
+    $t\ge 1$, every $n$-vertex multihypergraph with maximum degree at
+    most $tn$ and maximum codegree at most $t$ has list chromatic index
+    at most $tn$. In particular, taking $t=1$ answers a longstanding
+    question of Faber for all sufficiently large $n$.
+  authors: ["Dong-yeap Kang", "Abhishek Methuku", "Aaditya Raghavan", "Minh-Quan Vo"]
+  responsible_maintainers: ["Abhishek Methuku"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C65"]
+sources:
+  - title: "List Erdős–Faber–Lovász conjecture and its generalizations for bounded codegree"
+    authors: ["Dong-yeap Kang", "Abhishek Methuku", "Aaditya Raghavan", "Minh-Quan Vo"]
+    type: "other"
+    id: "sha256:4a3583b081413f4ccf7984b716edf214fef638a68827a6f6f21186a1e6490138"
+    location: "Theorem 1.1, the following reduction and Corollary 1.2"
+    relationship: "formalizes"
+    note: >-
+      Unpublished manuscript supplied by Abhishek Methuku. The hash identifies
+      the revised main_list.tex. The manuscript is distributed separately.
+      The formalization adapts several proof steps. No priority claim is made.
+  - title: "Linear Hypergraph List Edge Coloring - Generalizations of the EFL Conjecture to List Coloring"
+    authors: ["Vance Faber"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1701.03774"
+    location: "Conjecture C1"
+    relationship: "background"
+    note: "The linear specialization covers sufficiently large orders."
+  - title: "Solution to a problem of Erdős on the chromatic index of hypergraphs with bounded codegree"
+    authors: ["Dong Yeap Kang", "Tom Kelly", "Daniela Kühn", "Abhishek Methuku", "Deryk Osthus"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2110.06181"
+    location: "Theorem 1.3 and Section 5"
+    relationship: "background"
+    note: >-
+      Context for the degree bound and the disjoint pairs used to colour
+      the critical family. The required estimates are proved in Lean.
+  - title: "Restricted extension of sparse partial edge colorings of complete graphs"
+    authors: ["Carl Johan Casselgren", "Lan Anh Pham"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1912.07393"
+    location: "Theorem 1.1"
+    relationship: "background"
+    note: "Motivates the extension result used in the proof of the design step."
+  - title: "Restricted completion of sparse partial Latin squares"
+    authors: ["Lina J. Andrén", "Carl Johan Casselgren", "Klas Markström"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1608.07383"
+    relationship: "background"
+    note: "The Latin square swaps in the sparse extension proof draw on this method."
+  - title: "Pseudorandom hypergraph matchings"
+    authors: ["Stefan Ehard", "Stefan Glock", "Felix Joos"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1907.09946"
+    location: "Theorem 1.3"
+    relationship: "background"
+    note: "The manuscript uses this matching theorem. The Lean proof develops its own weighted matching estimates."
+related_formalizations:
+  - id: "https://github.com/jtraverso/pseudorandom-hypergraph-matchings/tree/3957f3c0dbc34fd310cb5fecf7941fddc9ef6c8f"
+    relationship: "independent"
+    note: "Juan Pablo Traverso Gianini, PALOMAR-2026-10-17-000004. Related matching results. No code or theorem is imported."
+  - id: "https://github.com/innov8ion/erdos19-efl-le-ten/tree/84df1a8c96387ae256ca90b2d05c3baf1c9a320a"
+    relationship: "independent"
+    note: "David I. Goldstick, PALOMAR-2026-11-28-000067. Ordinary EFL for orders at most ten. No code or theorem is imported."
+status:
+  scope: >-
+    The three unconditional statements are expanded in Challenge.lean
+    and proved in Solution.lean. The separate Challenge has three deliberate
+    statement holes. No project proof depends on a placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ListEFL.list_efl"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ListEFL.list_efl_minimum_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "ListEFL.list_efl_linear"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Abhishek Methuku supplied the mathematical manuscript, directed the work
+        and specified the byline, maintainer and licence. OpenAI Codex revised
+        the manuscript, wrote the Lean proofs, developed alternative arguments,
+        and ran the local builds and verification tools.
+fidelity:
+  divergences: >-
+    The order threshold is uniform in t. Finite edge copies and lists are
+    indexed by arbitrary types in the first type universe. The main theorem
+    includes empty edges and singletons. The other two statements assume
+    edges of size at least two. There is no numerical order threshold or
+    claim for every small order. The proof establishes the three statements
+    without additional mathematical hypotheses. It proves finite forms of
+    the structural alternatives, replaces some probabilistic steps by
+    deterministic choices, handles the matching tests directly and proves
+    the required design input by sparse extension and repairs. The project
+    does not formalize every auxiliary claim of the manuscript or the full
+    generality of external design and matching theorems. See STATUS.md.
+review:
+  status: "self-assessed"
+  notes: >-
+    The local checks cover the expanded statements, proof terms and
+    axiom dependencies. No independent human review of the correspondence
+    or Palomar verification is claimed.
+alignment:
+  namespace: "ListEFL"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "ListEFL.list_efl"
+    - source: "Minimum-size formulation following Theorem 1.1"
+      lean: "ListEFL.list_efl_minimum_two"
+    - source: "Corollary 1.2"
+      lean: "ListEFL.list_efl_linear"
